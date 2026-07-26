@@ -103,7 +103,7 @@ export default function Metrics({ stats }: MetricsProps) {
             />
 
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-sans text-gray-400 font-medium tracking-wide uppercase">
+              <span className="text-[11px] font-sans text-zinc-500 dark:text-gray-400 font-medium tracking-wide uppercase">
                 {card.title}
               </span>
               <div
@@ -115,12 +115,12 @@ export default function Metrics({ stats }: MetricsProps) {
             </div>
 
             <div className="flex items-baseline space-x-2 mt-1">
-              <span className="text-xl font-display font-bold text-white tracking-tight">
+              <span className="text-xl font-display font-bold text-zinc-900 dark:text-white tracking-tight">
                 {card.value}
               </span>
               <span
                 className={`text-[10px] font-mono font-medium flex items-center ${
-                  card.isPositive ? 'text-emerald-400' : 'text-amber-400'
+                  card.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
                 }`}
               >
                 {card.isPositive ? (

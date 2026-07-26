@@ -17,6 +17,7 @@ import {
   AlertCircle,
   Loader2,
   User,
+  MessageSquare,
 } from "lucide-react";
 
 interface Assignment {
@@ -30,6 +31,12 @@ interface Assignment {
   status: string;
 }
 
+interface DriverNotification {
+  id: number;
+  message: string;
+  createdAt: string;
+}
+
 export default function DriverDashboard() {
   const { user } = useAuth();
   const [assignment, setAssignment] = useState<Assignment | null>(null);
@@ -37,11 +44,22 @@ export default function DriverDashboard() {
   const [actionLoading, setActionLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [notifications, setNotifications] = useState<DriverNotification[]>([]);
 
   // Fetch current assignment on mount
   useEffect(() => {
     fetchAssignment();
+    fetchNotifications();
   }, []);
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await api.get("/driver/notifications");
+      setNotifications(res.data.data || []);
+    } catch {
+      // Non-critical — don't block the rest of the dashboard on this.
+    }
+  };
 
   const fetchAssignment = async () => {
     setLoading(true);
@@ -98,6 +116,27 @@ export default function DriverDashboard() {
     }
   };
 
+  const notificationsCard = notifications.length > 0 && (
+    <Card className="bg-zinc-900 border-zinc-800 text-white">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-sm font-display flex items-center gap-2">
+          <MessageSquare className="w-4 h-4 text-blue-400" />
+          Messages from Operator
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2 pt-0">
+        {notifications.slice(0, 5).map((n) => (
+          <div key={n.id} className="p-2.5 bg-zinc-800/50 border border-zinc-700 rounded-lg">
+            <p className="text-sm text-zinc-100">{n.message}</p>
+            <p className="text-[10px] text-zinc-500 font-mono mt-1">
+              {new Date(n.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
+            </p>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -110,7 +149,8 @@ export default function DriverDashboard() {
   // No assignment state
   if (!assignment) {
     return (
-      <div className="max-w-lg mx-auto mt-12">
+      <div className="max-w-lg mx-auto mt-12 space-y-4">
+        {notificationsCard}
         <Card className="bg-zinc-900 border-zinc-800 text-white">
           <CardContent className="flex flex-col items-center justify-center py-16 space-y-4">
             <div className="flex items-center justify-center w-16 h-16 rounded-full bg-zinc-800 border border-zinc-700">
@@ -142,6 +182,7 @@ export default function DriverDashboard() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
+      {notificationsCard}
       {/* Assignment Card */}
       <Card className="bg-zinc-900 border-zinc-800 text-white overflow-hidden">
         <CardHeader className="bg-gradient-to-r from-blue-600/10 to-indigo-600/5 border-b border-zinc-800">

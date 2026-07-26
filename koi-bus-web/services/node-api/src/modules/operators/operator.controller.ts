@@ -1,8 +1,45 @@
 import { Request, Response, NextFunction } from 'express';
 import { prisma } from '../../config/prisma';
 import { redisClient } from '../../config/redis';
+import { AuthRequest } from '../../middleware/auth.middleware';
+
+const OPERATOR_TYPES = ['WBTC', 'CSTC', 'SBSTC', 'NBSTC', 'PRIVATE'];
 
 export class OperatorController {
+  /**
+   * POST /api/operators
+   * Creates an Operator and links it to the calling user (sets User.operatorId).
+   * There is no other way for a BUS_OWNER to get an operator today — signup
+   * never sets operatorId, so this is the missing first step of onboarding.
+   */
+  async create(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const { code, name, type } = req.body;
+      if (!code || !name || !type) {
+        return res.status(400).json({ success: false, error: 'code, name, and type are required' });
+      }
+      if (!OPERATOR_TYPES.includes(type)) {
+        return res.status(400).json({ success: false, error: `type must be one of ${OPERATOR_TYPES.join(', ')}` });
+      }
+
+      const userId = req.user!.userId;
+      const existingUser = await prisma.user.findUnique({ where: { id: userId } });
+      if (existingUser?.operatorId) {
+        return res.status(409).json({ success: false, error: 'This account is already linked to an operator' });
+      }
+
+      const operator = await prisma.operator.create({ data: { code, name, type } });
+      await prisma.user.update({ where: { id: userId }, data: { operatorId: operator.id } });
+
+      res.status(201).json({ success: true, data: operator });
+    } catch (error: any) {
+      if (error.code === 'P2002') {
+        return res.status(409).json({ success: false, error: 'An operator with that code already exists' });
+      }
+      next(error);
+    }
+  }
+
   async getDashboard(req: Request, res: Response, next: NextFunction) {
     try {
       const operatorId = parseInt(req.params.id as string);

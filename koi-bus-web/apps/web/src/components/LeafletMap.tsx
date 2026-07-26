@@ -48,9 +48,19 @@ export default function LeafletMap({
         zoom={zoom} 
         style={{ width: '100%', height: '100%', minHeight: '500px', borderRadius: '0.5rem' }}
       >
+        {/*
+          No offline .mbtiles data has ever been provided for this project
+          (services/node-api/data/maps/ is empty), so the local tile
+          endpoint only ever serves a 1x1 transparent placeholder. Using
+          live OpenStreetMap tiles instead so the map actually shows real
+          street geography. Requires internet access; swap back to the
+          local /api/maps/tiles/{z}/{x}/{y}.png endpoint if/when real
+          offline tile data is added.
+        */}
         <TileLayer
-          attribution='&copy; Offline Map Data'
-          url="/api/maps/tiles/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          subdomains={['a', 'b', 'c']}
         />
 
         {/* Draw Routes */}

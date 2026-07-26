@@ -12,8 +12,8 @@ const envSchema = z.object({
   PORT: z.string().default('3000'),
   DATABASE_URL: z.string(),
   REDIS_URL: z.string().default('redis://127.0.0.1:16379'),
-  JWT_SECRET: z.string().default('super_secret_koi_bus_key_1234'),
-  JWT_REFRESH_SECRET: z.string().default('fallback_refresh_secret_change_in_prod'),
+  JWT_SECRET: z.string().min(1, 'JWT_SECRET must be set — no default is provided for security reasons'),
+  JWT_REFRESH_SECRET: z.string().min(1, 'JWT_REFRESH_SECRET must be set — no default is provided for security reasons'),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
