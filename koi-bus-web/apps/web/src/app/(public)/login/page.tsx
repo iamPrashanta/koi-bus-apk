@@ -58,6 +58,7 @@ export default function LoginPage() {
                 id="phone"
                 placeholder="Enter your phone"
                 className="bg-zinc-800 border-zinc-700"
+                suppressHydrationWarning
                 {...form.register("phone")}
               />
               {form.formState.errors.phone && (
@@ -71,6 +72,7 @@ export default function LoginPage() {
                 type="password"
                 placeholder="Enter password"
                 className="bg-zinc-800 border-zinc-700"
+                suppressHydrationWarning
                 {...form.register("password")}
               />
               {form.formState.errors.password && (
