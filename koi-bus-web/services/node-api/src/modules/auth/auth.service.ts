@@ -3,9 +3,10 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
 import { UserRole } from '@prisma/client';
+import { env } from '../../config/env';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_key_change_in_prod';
-const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'fallback_refresh_secret_change_in_prod';
+const JWT_SECRET = env.JWT_SECRET;
+const JWT_REFRESH_SECRET = env.JWT_REFRESH_SECRET;
 
 export class AuthService {
   private hashToken(token: string): string {

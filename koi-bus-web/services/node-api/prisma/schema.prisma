@@ -289,6 +289,20 @@ model Driver {
 
   user          User @relation(fields: [userId], references: [id])
   assignments   TripAssignment[]
+  notifications DriverNotification[]
+}
+
+model DriverNotification {
+  id          Int       @id @default(autoincrement())
+  driverId    Int
+  message     String
+  sentBy      Int?
+  createdAt   DateTime  @default(now())
+  readAt      DateTime?
+
+  driver      Driver    @relation(fields: [driverId], references: [id])
+
+  @@index([driverId, createdAt])
 }
 
 enum TripStatus {

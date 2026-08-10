@@ -17,7 +17,8 @@ export class BusService {
   async createBus(data: any) {
     return busRepository.create({
       registrationNumber: data.registrationNumber,
-      route: { connect: { id: data.routeId } }
+      route: { connect: { id: data.routeId } },
+      ...(data.operatorId ? { operator: { connect: { id: data.operatorId } } } : {}),
     });
   }
 
