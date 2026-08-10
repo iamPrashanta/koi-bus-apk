@@ -112,3 +112,64 @@ export interface Activity {
   type: 'info' | 'success' | 'warning' | 'error';
   message: string;
 }
+
+// ── Real, schema-backed shapes ──────────────────────────────────────────
+// These mirror what services/node-api actually returns (GET /api/routes,
+// GET /api/driver/roster, GET /api/devices). Unlike Route/Driver/Device
+// above, every field here has a real column or relation behind it — no
+// invented telemetry, ratings, or scheduling metrics.
+
+export interface RealRouteStop {
+  id: number;
+  name: string;
+  lat: number;
+  lng: number;
+  sequence: number;
+}
+
+export interface RealRoute {
+  id: number;
+  code: string;
+  name: string;
+  isActive: boolean;
+  buses: { id: number; registrationNumber: string }[];
+  stops: RealRouteStop[];
+}
+
+// A stop from the global directory (GET /api/stops) — not yet attached to
+// any particular route. Used to offer "attach an existing stop" instead of
+// always creating a brand new one.
+export interface RealStop {
+  id: number;
+  name: string;
+  latitude: number;
+  longitude: number;
+  city: string;
+}
+
+export interface RealDriverTrip {
+  tripId: number;
+  routeName: string | null;
+  routeCode: string | null;
+  busNumber: string | null;
+  tripStatus: string;
+  startTime: string;
+}
+
+export interface RealDriver {
+  id: number;
+  name: string;
+  phone: string;
+  licenseNo: string | null;
+  joinedAt: string;
+  onDuty: boolean;
+  currentTrip: RealDriverTrip | null;
+  upcomingShift: RealDriverTrip | null;
+}
+
+export interface RealDevice {
+  id: number;
+  serialNumber: string;
+  isActive: boolean;
+  bus: { id: number; registrationNumber: string } | null;
+}

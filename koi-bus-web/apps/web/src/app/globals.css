@@ -129,3 +129,38 @@
     @apply font-sans;
   }
 }
+
+/* Shared card surface used throughout the operator dashboard (Sidebar,
+   FleetTable, RoutesPanel, DriversPanel, DevicesPanel, ReplayPanel, etc).
+   Previously referenced everywhere but never defined — this both fixes
+   that and gives the light/dark toggle one place to flip the whole
+   dashboard's card surface from. */
+.glass-panel {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background-color: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+
+.glow-indicator-active {
+  box-shadow: 0 0 6px 1px currentColor;
+}

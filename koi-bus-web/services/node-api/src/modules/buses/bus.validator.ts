@@ -5,6 +5,7 @@ export const busValidator = {
     body: z.object({
       registrationNumber: z.string().min(1),
       routeId: z.number().int().positive(),
+      operatorId: z.number().int().positive().optional(),
     }),
   }),
   updateBus: z.object({

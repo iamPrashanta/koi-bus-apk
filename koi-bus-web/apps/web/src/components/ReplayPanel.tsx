@@ -104,16 +104,16 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Playback Controls and Telemetry Metrics */}
-      <div className="lg:col-span-1 glass-panel rounded-2xl p-5 border border-white/5 space-y-5 flex flex-col justify-between">
+      <div className="lg:col-span-1 glass-panel rounded-2xl p-5 border border-zinc-200 dark:border-white/5 space-y-5 flex flex-col justify-between">
         <div className="space-y-4">
           <div>
-            <h2 className="text-sm font-display font-semibold text-white tracking-wide">Historical Teleplay</h2>
-            <p className="text-xs text-gray-400">Replay, inspect, and audit previous route telemetries.</p>
+            <h2 className="text-sm font-display font-semibold text-zinc-900 dark:text-white tracking-wide">Historical Teleplay</h2>
+            <p className="text-xs text-zinc-500 dark:text-gray-400">Replay, inspect, and audit previous route telemetries.</p>
           </div>
 
           {/* Route selector */}
           <div className="space-y-1.5">
-            <label className="text-[10px] font-mono text-gray-400 uppercase tracking-wider">Select Line Track</label>
+            <label className="text-[10px] font-mono text-zinc-500 dark:text-gray-400 uppercase tracking-wider">Select Line Track</label>
             <select
               value={selectedRouteId}
               onChange={(e) => {
@@ -121,7 +121,7 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
                 setProgress(0);
                 setIsPlaying(false);
               }}
-              className="w-full p-2.5 bg-[#0a0a0c] border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full p-2.5 bg-zinc-100 dark:bg-[#0a0a0c] border border-zinc-300 dark:border-white/10 rounded-lg text-xs text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500"
             >
               {routes.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -132,18 +132,18 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
           </div>
 
           {/* Micro Telemetry display */}
-          <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-white/5">
-            <div className="p-2 bg-white/[0.01] border border-white/5 rounded-lg">
-              <span className="text-[9px] font-mono text-gray-500 block uppercase">REPLAY SPEED</span>
-              <span className="text-sm font-display font-bold text-white flex items-center mt-0.5">
-                <Gauge className="w-3.5 h-3.5 mr-1 text-blue-400" />
+          <div className="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-zinc-200 dark:border-white/5">
+            <div className="p-2 bg-black/[0.01] dark:bg-white/[0.01] border border-zinc-200 dark:border-white/5 rounded-lg">
+              <span className="text-[9px] font-mono text-zinc-500 dark:text-gray-500 block uppercase">REPLAY SPEED</span>
+              <span className="text-sm font-display font-bold text-zinc-900 dark:text-white flex items-center mt-0.5">
+                <Gauge className="w-3.5 h-3.5 mr-1 text-blue-500 dark:text-blue-400" />
                 {activeTelemetry.speed} MPH
               </span>
             </div>
-            <div className="p-2 bg-white/[0.01] border border-white/5 rounded-lg">
-              <span className="text-[9px] font-mono text-gray-500 block uppercase">BATTERY DISSIPATION</span>
-              <span className="text-sm font-display font-bold text-white flex items-center mt-0.5">
-                <Clock className="w-3.5 h-3.5 mr-1 text-purple-400" />
+            <div className="p-2 bg-black/[0.01] dark:bg-white/[0.01] border border-zinc-200 dark:border-white/5 rounded-lg">
+              <span className="text-[9px] font-mono text-zinc-500 dark:text-gray-500 block uppercase">BATTERY DISSIPATION</span>
+              <span className="text-sm font-display font-bold text-zinc-900 dark:text-white flex items-center mt-0.5">
+                <Clock className="w-3.5 h-3.5 mr-1 text-purple-500 dark:text-purple-400" />
                 {activeTelemetry.voltage}V
               </span>
             </div>
@@ -151,12 +151,12 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
         </div>
 
         {/* Buttons and scrub controls */}
-        <div className="space-y-3.5 pt-4 border-t border-white/5">
+        <div className="space-y-3.5 pt-4 border-t border-zinc-200 dark:border-white/5">
           {/* Timeline scrub */}
           <div className="space-y-1">
-            <div className="flex justify-between items-baseline font-mono text-[10px] text-gray-500">
+            <div className="flex justify-between items-baseline font-mono text-[10px] text-zinc-400 dark:text-gray-500">
               <span>TRIP START 23:00</span>
-              <span className="text-blue-400 font-bold">{activeTelemetry.timeStr}</span>
+              <span className="text-blue-600 dark:text-blue-400 font-bold">{activeTelemetry.timeStr}</span>
               <span>DEPOT ARRIVE 23:59</span>
             </div>
             <input
@@ -166,7 +166,7 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
               step="0.1"
               value={progress}
               onChange={(e) => setProgress(parseFloat(e.target.value))}
-              className="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500 focus:outline-none"
+              className="w-full h-1 bg-zinc-300 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-blue-500 focus:outline-none"
             />
           </div>
 
@@ -174,7 +174,7 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
           <div className="flex items-center justify-between gap-2">
             <button
               onClick={handleReset}
-              className="p-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg border border-white/10 transition"
+              className="p-2 bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 text-zinc-600 dark:text-gray-300 rounded-lg border border-zinc-300 dark:border-white/10 transition"
               title="Reset Playback"
             >
               <RotateCcw className="w-4 h-4" />
@@ -198,13 +198,13 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
             </button>
 
             {/* Speed selection */}
-            <div className="flex items-center bg-white/5 border border-white/10 rounded-lg overflow-hidden">
+            <div className="flex items-center bg-black/5 dark:bg-white/5 border border-zinc-300 dark:border-white/10 rounded-lg overflow-hidden">
               {[1, 5, 10].map((spd) => (
                 <button
                   key={spd}
                   onClick={() => setSpeedMultiplier(spd)}
-                  className={`px-2 py-1.5 text-[9px] font-mono font-bold border-r last:border-0 border-white/5 transition ${
-                    speedMultiplier === spd ? 'bg-blue-600 text-white font-black' : 'text-gray-400 hover:text-white'
+                  className={`px-2 py-1.5 text-[9px] font-mono font-bold border-r last:border-0 border-zinc-200 dark:border-white/5 transition ${
+                    speedMultiplier === spd ? 'bg-blue-600 text-white font-black' : 'text-zinc-500 dark:text-gray-400 hover:text-zinc-900 dark:hover:text-white'
                   }`}
                 >
                   {spd}x
@@ -216,26 +216,26 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
       </div>
 
       {/* Historical Telemetry Path Animation Panel */}
-      <div className="lg:col-span-2 glass-panel rounded-2xl p-5 border border-white/5 flex flex-col h-[350px] lg:h-auto overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/5 pb-3 mb-3">
+      <div className="lg:col-span-2 glass-panel rounded-2xl p-5 border border-zinc-200 dark:border-white/5 flex flex-col h-[350px] lg:h-auto overflow-hidden">
+        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-white/5 pb-3 mb-3">
           <div className="flex items-center space-x-2">
-            <Compass className="w-4 h-4 text-emerald-500 shrink-0" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">Visual Track Trace</span>
+            <Compass className="w-4 h-4 text-emerald-600 dark:text-emerald-500 shrink-0" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-900 dark:text-white">Visual Track Trace</span>
           </div>
 
-          <span className="text-[10px] font-mono text-gray-500 uppercase">
+          <span className="text-[10px] font-mono text-zinc-400 dark:text-gray-500 uppercase">
             GEOPATH RECONSTRUCTION CORE
           </span>
         </div>
 
         {/* SVG Replay Field */}
-        <div className="flex-1 relative bg-black/40 border border-white/5 rounded-xl flex items-center justify-center overflow-hidden min-h-[220px]">
+        <div className="flex-1 relative bg-black/[0.02] dark:bg-black/40 border border-zinc-200 dark:border-white/5 rounded-xl flex items-center justify-center overflow-hidden min-h-[220px]">
           <svg className="w-full h-full overflow-visible max-w-[580px]" viewBox={`0 0 ${svgWidth} ${svgHeight}`}>
             {/* Draw Path */}
             <path
               d={pathD}
               fill="none"
-              stroke="rgba(255, 255, 255, 0.05)"
+              stroke="rgba(128, 128, 128, 0.2)"
               strokeWidth="5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -260,7 +260,7 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
                     cx={pt.x}
                     cy={pt.y}
                     r={isPassed ? '5' : '4'}
-                    fill={isPassed ? (route?.color || '#3b82f6') : '#0e0e11'}
+                    fill={isPassed ? (route?.color || '#3b82f6') : 'rgba(128,128,128,0.15)'}
                     stroke={route?.color || '#3b82f6'}
                     strokeWidth="1.5"
                     className="transition-all"
@@ -269,7 +269,8 @@ export default function ReplayPanel({ routes }: ReplayPanelProps) {
                     x={pt.x}
                     y={pt.y + 16}
                     textAnchor="middle"
-                    fill={isPassed ? '#fff' : 'rgba(255,255,255,0.4)'}
+                    fill={isPassed ? 'currentColor' : 'rgba(128,128,128,0.7)'}
+                    className="text-zinc-900 dark:text-white"
                     fontSize="8"
                     fontFamily="monospace"
                   >

@@ -3,7 +3,21 @@ import { Prisma } from '@prisma/client';
 
 export class RouteRepository {
   async findAll() {
-    return prisma.route.findMany();
+    return prisma.route.findMany({
+      include: {
+        buses: { select: { id: true, registrationNumber: true } },
+        versions: {
+          orderBy: { id: 'desc' },
+          take: 1,
+          include: {
+            routeStops: {
+              orderBy: { sequence: 'asc' },
+              include: { stop: { select: { id: true, name: true, latitude: true, longitude: true } } },
+            },
+          },
+        },
+      },
+    });
   }
 
   async findById(id: number) {

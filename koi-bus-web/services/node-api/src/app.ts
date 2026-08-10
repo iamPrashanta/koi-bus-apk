@@ -49,6 +49,7 @@ import { operatorRoutes } from './modules/operators/operator.routes';
 import { healthRoutes } from './modules/health/health.routes';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes';
 import { driverRoutes } from './modules/driver/driver.routes';
+import { deviceRoutes } from './modules/devices/device.routes';
 // Register routes
 app.use('/api/auth', authRoutes);
 app.use('/api/telemetry', telemetryRoutes);
@@ -62,6 +63,7 @@ app.use('/api/buses', busesApi);
 app.use('/api/admin', adminRoutes);
 app.use('/api/operators', operatorRoutes);
 app.use('/api/driver', driverRoutes);
+app.use('/api/devices', deviceRoutes);
 app.use('/api', healthRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 

@@ -1,10 +1,11 @@
 import { Router, Request, Response } from 'express';
 import { prisma } from '../../config/prisma';
 import { redisClient } from '../../config/redis';
+import { requireAuth, requireRole } from '../../middleware/auth.middleware';
 
 export const adminRoutes = Router();
 
-adminRoutes.get('/stats', async (req: Request, res: Response) => {
+adminRoutes.get('/stats', requireAuth, requireRole(['SUPER_ADMIN', 'BUS_OWNER']), async (req: Request, res: Response) => {
   try {
     // 1. Fetch all trip:active:* keys from Redis
     const keys = await redisClient.keys('trip:active:*');
